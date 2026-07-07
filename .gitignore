@@ -1,0 +1,38 @@
+# Compiled binaries
+qrcli
+qrcli.exe
+/dist/
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+
+# Test artifacts
+*.test
+*.out
+coverage.txt
+coverage.html
+
+# Go build/vendor cache
+/vendor/
+go.work
+go.work.sum
+
+# Generated QR codes produced while running/testing the app locally
+qrcode.png
+*.qr.png
+
+# OS-specific junk
+.DS_Store
+Thumbs.db
+
+# Editor/IDE folders
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Env files (in case local config/secrets are ever added)
+.env
+.env.local
