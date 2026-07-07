@@ -1,108 +1,108 @@
 # qrcli
 
-CLI-приложение на Go для генерации и декодирования QR-кодов.
+A Go CLI application for generating and decoding QR codes.
 
-## Структура проекта
+## Project structure
 
 ```
 qrcli/
-├── go.mod          # описание модуля и зависимостей
-├── main.go         # точка входа, разбор CLI-флагов, подкоманды
+├── go.mod          # module definition and dependencies
+├── main.go         # entry point, CLI flag parsing, subcommands
 └── qr/
-    ├── generate.go # логика генерации PNG и ASCII-арта QR-кода
-    └── decode.go   # логика распознавания QR-кода из изображения
+    ├── generate.go # PNG and ASCII-art QR code generation logic
+    └── decode.go   # QR code recognition logic
 ```
 
-## Используемые библиотеки
+## Libraries used
 
-- [`github.com/skip2/go-qrcode`](https://github.com/skip2/go-qrcode) — генерация QR-кодов (PNG и ASCII-арт).
-- [`github.com/makiuchi-d/gozxing`](https://github.com/makiuchi-d/gozxing) — декодирование QR-кодов (порт ZXing на Go).
-  Пакет `github.com/makiuchi-d/go-qrcode`, упомянутый в исходном задании, для декодирования не существует —
-  актуальная и поддерживаемая библиотека для этой задачи называется `gozxing`, её и использует этот проект
-  (конкретно подпакет `gozxing/qrcode`).
+- [`github.com/skip2/go-qrcode`](https://github.com/skip2/go-qrcode) — QR code generation (PNG and ASCII art).
+- [`github.com/makiuchi-d/gozxing`](https://github.com/makiuchi-d/gozxing) — QR code decoding (a Go port of ZXing).
+  The package `github.com/makiuchi-d/go-qrcode` mentioned in the original task doesn't exist for decoding —
+  the current, actively maintained library for this purpose is `gozxing`, which this project uses
+  (specifically its `gozxing/qrcode` subpackage).
 
-## Установка и запуск
+## Installation and running
 
 ```bash
-# 1. Инициализация (зависимости уже прописаны в go.mod, но можно обновить контрольные суммы)
+# 1. Initialize (dependencies are already listed in go.mod, but you can refresh the checksums)
 go mod tidy
 
-# 2. Сборка бинарника
+# 2. Build the binary
 go build -o qrcli .
 
-# 3. Запуск
+# 3. Run
 ./qrcli generate -text "https://example.com" -out qrcode.png -size 256
 ./qrcli decode -file qrcode.png
 ```
 
-Либо без предварительной сборки:
+Or without building first:
 
 ```bash
 go run . generate -text "https://example.com"
 go run . decode -file qrcode.png
 ```
 
-## Команды
+## Commands
 
 ### `generate`
 
 ```
-qrcli generate -text "<текст>" [-out qrcode.png] [-size 256]
+qrcli generate -text "<text>" [-out qrcode.png] [-size 256]
 ```
 
-| Флаг    | Обязательный | По умолчанию | Описание                                   |
-|---------|:------------:|---------------|---------------------------------------------|
-| `-text` | да           | —             | Текст или URL для кодирования               |
-| `-out`  | нет          | `qrcode.png`  | Путь к выходному PNG-файлу                   |
-| `-size` | нет          | `256`         | Размер изображения в пикселях (сторона квадрата) |
+| Flag    | Required | Default       | Description                                  |
+|---------|:--------:|---------------|-----------------------------------------------|
+| `-text` | yes      | —             | Text or URL to encode                         |
+| `-out`  | no       | `qrcode.png`  | Path to the output PNG file                    |
+| `-size` | no       | `256`         | Image size in pixels (side of the square)      |
 
-При успешной генерации:
-1. QR-код сохраняется в указанный PNG-файл.
-2. Тот же QR-код дополнительно печатается в терминал в виде ASCII-арта.
+On successful generation:
+1. The QR code is saved to the specified PNG file.
+2. The same QR code is also printed to the terminal as ASCII art.
 
 ### `decode`
 
 ```
-qrcli decode -file <путь_к_изображению>
+qrcli decode -file <path_to_image>
 ```
 
-| Флаг    | Обязательный | Описание                                  |
-|---------|:------------:|--------------------------------------------|
-| `-file` | да           | Путь к PNG/JPEG изображению с QR-кодом    |
+| Flag    | Required | Description                              |
+|---------|:--------:|--------------------------------------------|
+| `-file` | yes      | Path to a PNG/JPEG image containing a QR code |
 
-Распознанный текст выводится в stdout одной строкой.
+The recognized text is printed to stdout on a single line.
 
-## Подготовка к публикации на GitHub
+## Preparing for publishing on GitHub
 
-Проект уже содержит `.gitignore`, исключающий из репозитория:
+The project already includes a `.gitignore` that excludes from the repository:
 
-- скомпилированный бинарник (`qrcli`, `qrcli.exe`, `*.exe`, `*.dll`, `*.so`, `*.dylib`);
-- артефакты тестов (`*.test`, `*.out`, отчёты покрытия);
-- локальный кэш сборки/вендоринга (`/vendor/`, `go.work`, `go.work.sum`);
-- QR-коды, сгенерированные локально при запуске/тестировании (`qrcode.png`, `*.qr.png`);
-- служебные файлы ОС и IDE (`.DS_Store`, `Thumbs.db`, `.idea/`, `.vscode/`, файлы `.swp`);
-- файлы окружения (`.env*`), если они когда-либо появятся в проекте.
+- the compiled binary (`qrcli`, `qrcli.exe`, `*.exe`, `*.dll`, `*.so`, `*.dylib`);
+- test artifacts (`*.test`, `*.out`, coverage reports);
+- local build/vendoring cache (`/vendor/`, `go.work`, `go.work.sum`);
+- QR codes generated locally while running/testing the app (`qrcode.png`, `*.qr.png`);
+- OS and IDE clutter (`.DS_Store`, `Thumbs.db`, `.idea/`, `.vscode/`, `.swp` files);
+- environment files (`.env*`), in case any are ever added to the project.
 
-Файл `go.sum` в `.gitignore` **не добавлен** — его нужно закоммитить вместе с `go.mod` для воспроизводимых сборок
-(он будет сгенерирован автоматически командой `go mod tidy`).
+`go.sum` is **not** added to `.gitignore` — it should be committed alongside `go.mod` for reproducible builds
+(it will be generated automatically by `go mod tidy`).
 
-Типичная последовательность перед первым пушем:
+A typical sequence before the first push:
 
 ```bash
 git init
-go mod tidy          # сгенерирует go.sum
+go mod tidy          # generates go.sum
 git add .
 git commit -m "Initial commit: qrcli"
 git branch -M main
-git remote add origin <URL_вашего_репозитория>
+git remote add origin <your_repository_URL>
 git push -u origin main
 ```
 
-## Обработка ошибок
+## Error handling
 
-- Если не передан обязательный флаг (`-text` или `-file`) — выводится понятное сообщение и подсказка
-  по использованию, приложение завершается с кодом `1`.
-- Если файл для декодирования не найден или не читается — выводится человекочитаемая ошибка, код выхода `1`.
-- Если изображение не удаётся распознать как QR-код — аналогично, понятная ошибка и код выхода `1`.
-- Ошибки записи PNG-файла (например, отсутствие прав на запись или несуществующая директория) также
-  перехватываются и выводятся в понятном виде.
+- If a required flag (`-text` or `-file`) is missing, a clear message and usage hint are printed,
+  and the app exits with code `1`.
+- If the file to decode doesn't exist or can't be read, a human-readable error is printed, exit code `1`.
+- If the image can't be recognized as a QR code, the same applies — a clear error and exit code `1`.
+- PNG write errors (e.g. missing write permissions or a non-existent directory) are also
+  caught and reported in a readable way.
