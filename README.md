@@ -72,32 +72,6 @@ qrcli decode -file <path_to_image>
 
 The recognized text is printed to stdout on a single line.
 
-## Preparing for publishing on GitHub
-
-The project already includes a `.gitignore` that excludes from the repository:
-
-- the compiled binary (`qrcli`, `qrcli.exe`, `*.exe`, `*.dll`, `*.so`, `*.dylib`);
-- test artifacts (`*.test`, `*.out`, coverage reports);
-- local build/vendoring cache (`/vendor/`, `go.work`, `go.work.sum`);
-- QR codes generated locally while running/testing the app (`qrcode.png`, `*.qr.png`);
-- OS and IDE clutter (`.DS_Store`, `Thumbs.db`, `.idea/`, `.vscode/`, `.swp` files);
-- environment files (`.env*`), in case any are ever added to the project.
-
-`go.sum` is **not** added to `.gitignore` — it should be committed alongside `go.mod` for reproducible builds
-(it will be generated automatically by `go mod tidy`).
-
-A typical sequence before the first push:
-
-```bash
-git init
-go mod tidy          # generates go.sum
-git add .
-git commit -m "Initial commit: qrcli"
-git branch -M main
-git remote add origin <your_repository_URL>
-git push -u origin main
-```
-
 ## Error handling
 
 - If a required flag (`-text` or `-file`) is missing, a clear message and usage hint are printed,
